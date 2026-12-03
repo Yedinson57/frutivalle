@@ -14,6 +14,8 @@ import SectionCompras from './sections/SectionCompras'
 import Inicio from './pages/Inicio'
 import ProductosFetch from './pages/ProductosFetch'
 import ProductosAxios from './pages/ProductosAxios'
+import Carrito from './pages/Carrito'
+import Resumen from './pages/Resumen'
 
 
 const App = () => {

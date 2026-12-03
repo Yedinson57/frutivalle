@@ -344,5 +344,5 @@ select:focus-visible {
 }
 
 .pestanas__item:hover {
-  color: var(--verde-700);
+  color: var(--azul-700);
 }
