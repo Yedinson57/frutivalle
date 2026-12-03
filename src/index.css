@@ -1,111 +1,136 @@
+/* 
+  Usamos index.css para los estilos golbales en css puro
+  - Todos los colores en HEXADECIMAL (#RRGGBB).
+  - Estados visuales: :hover, :active, :focus-visible, :disabled,
+    clases de estado (--activo, .active de NavLink) y estados de
+    la interfaz (cargando, error, vacío, éxito).
+  - Sin frameworks: Flexbox y Grid.
+*/
+
+/* paleta de colores */
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  --azul-900: #132c4e;
+  --azul-700: #0f4976;
+  /* color principal */
+  --verde-500: #14B8A6;
+  --verde-100: #CCFBF1;
+  --naranja-600: #EA580C;
+  /* color secundario */
+  --naranja-500: #F97316;
+  --ambar-400: #FBBF24;
+  --rojo-600: #DC2626;
+  /* peligro / eliminar */
+  --rojo-100: #FEE2E2;
+  --gris-900: #1F2937;
+  /* texto */
+  --gris-600: #4B5563;
+  --gris-300: #D1D5DB;
+  --gris-100: #F3F4F6;
+  /* fondo */
+  --blanco: #FFFFFF;
+  --sombra: 0 4px 14px #0000001A;
+  /* negro con 10% de opacidad (#RRGGBBAA) */
+  --radio: 12px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+/* reset básico */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  margin: 0;
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+  background-color: var(--gris-100);
+  color: var(--gris-900);
+  line-height: 1.5;
 }
 
-#root {
-  width: 1126px;
+img {
   max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
+  display: block;
+}
+
+/* Contenedor general: el footer siempre queda abajo */
+.app {
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
-  box-sizing: border-box;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+.contenido {
+  flex: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 16px;
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
+/* ---------- 3. HEADER ---------- */
+.header {
+  background-color: var(--azul-700);
+  color: var(--blanco);
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+.header__marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+.header__logo {
+  width: 48px;
+  height: 48px;
 }
+
+.header__titulo {
+  font-size: 1.5rem;
+}
+
+.header__lema {
+  font-size: 0.9rem;
+  color: var(--verde-100);
+}
+
+.header__carrito {
+  position: relative;
+  font-size: 1.6rem;
+  background-color: var(--azul-900);
+  border: 2px solid transparent;
+  border-radius: 50%;
+  width: 56px;
+  height: 56px;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+/* ESTADO hover: el botón crece y aparece un borde ámbar */
+.header__carrito:hover {
+  transform: scale(1.08);
+  border-color: var(--ambar-400);
+}
+
+/* Burbuja con el número de productos */
+.header__burbuja {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background-color: var(--naranja-500);
+  color: var(--blanco);
+  font-size: 0.75rem;
+  font-weight: 700;
+  min-width: 22px;
+  height: 22px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  padding: 0 6px;
+}
+
