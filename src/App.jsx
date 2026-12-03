@@ -1,17 +1,23 @@
 import React from 'react'
 
-// Importo los componentes globales
-import Header from './components/Header'
-import Navbar from './components/Navbar'
-import Footer from './components/Footer'
+// Importamos Routes y Route desde react-router-dom
+import { Routes, Route } from 'react-router-dom'
+
+// Importo el Layout (Estructura general del aplicativo)
+import Layout from './Layouts/Layout'
+
+// Paginas (Vistas que se cargan dentro del Outlet)
+import Inicio from './pages/Inicio'
 
 const App = () => {
   return (
-    <div>
-      <Header/>
-      <Navbar/>
-      <Footer/>
-    </div>
+    <Routes>
+      {/* Ruta padre: el Layout siempre se ve; su Outlet cambia */}
+      <Route path="/" element={<Layout />}>
+        {/* index = lo que se muestra en "/" exactamente */}
+        <Route index element={<Inicio />} />
+      </Route>
+    </Routes>
   )
 }
 
