@@ -15,7 +15,7 @@ createRoot(document.getElementById('root')).render(
   <StrictMode>
     {/* BrowserRouter usa la URL del navegador (historial) para saber
         qué componente mostrar. Todo lo que use rutas debe ir dentro. */}
-    <BrowserRouter basename={import.meta.env.BASE_URL}>
+    <BrowserRouter basename="/frutivalle">
       <App />
     </BrowserRouter>
   </StrictMode>
