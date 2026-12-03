@@ -1,3 +1,4 @@
+// (Componente Estatico)
 // Header.jsx, Encabezado de nuestro aplicativo, muestra el logo, nombre de la tienda y un contador del carrito.
 
 // useEffect para un "efecto secundario": cambiar el título

@@ -179,4 +179,24 @@ img {
   color: var(--gris-900);
 }
 
+/* Estilos para Footer */
+.footer {
+  background-color: var(--gris-900);
+  color: var(--gris-300);
+  text-align: center;
+  padding: 20px;
+  font-size: 0.9rem;
+}
 
+.footer a {
+  color: var(--ambar-400);
+}
+
+.footer a:hover {
+  color: var(--blanco);
+}
+
+.footer__apis {
+  margin-top: 4px;
+  font-size: 0.8rem;
+}

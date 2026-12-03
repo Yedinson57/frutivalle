@@ -1,4 +1,5 @@
-// Navbar.jsx, barra de navegación de neustro aplicativo
+// (Componente Estatico)
+// Navbar.jsx, barra de navegación de nuestro aplicativo
 // 4 botones que cambian de ruta usando el hook useNavigate.
 
 import { useNavigate, useLocation } from 'react-router-dom';
