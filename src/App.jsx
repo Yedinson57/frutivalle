@@ -16,7 +16,7 @@ import ProductosFetch from './pages/ProductosFetch'
 import ProductosAxios from './pages/ProductosAxios'
 import Carrito from './pages/Carrito'
 import Resumen from './pages/Resumen'
-
+import NoEncontrado from './pages/NoEncontrado'
 
 const App = () => {
   return (
@@ -37,6 +37,9 @@ const App = () => {
           <Route index element={<Carrito />} />
           <Route path="resumen" element={<Resumen />} />
         </Route>
+
+        {/* Cualquier otra URL que no exista */}
+        <Route path="*" element={<NoEncontrado />} />
 
       </Route>
     </Routes>
