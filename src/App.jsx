@@ -8,6 +8,7 @@ import Layout from './Layouts/Layout'
 
 // Las dos secciones cada una con su respectivo Outlet
 import SectionCatalogo from './sections/SectionCatalogo'
+import SectionCompras from './sections/SectionCompras'
 
 // Paginas (Vistas que se cargan dentro del Outlet)
 import Inicio from './pages/Inicio'
@@ -27,6 +28,12 @@ const App = () => {
         <Route path="catalogo" element={<SectionCatalogo />}>
           <Route index element={<ProductosFetch />} />
           <Route path="axios" element={<ProductosAxios />} />
+        </Route>
+
+        {/* Sección 2: para las compras */}
+        <Route path="compras" element={<SectionCompras />}>
+          <Route index element={<Carrito />} />
+          <Route path="resumen" element={<Resumen />} />
         </Route>
 
       </Route>
