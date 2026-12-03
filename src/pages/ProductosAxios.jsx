@@ -5,11 +5,14 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 
-import { apiDummy } from '../services/apiDummy.js';
+import {
+  apiDummy,
+  normalizarProducto,
+  PRODUCTOS_GROCERIES_ENDPOINT,
+} from '../services/apiDummy.js';
 import { useCarritoStore } from '../store/useCarritoStore.js';
 import { formatearPrecio } from '../utils/formato.js';
 
-// Algunas categorías que existen en DummyJSON
 const CATEGORIAS = [
   { valor: 'todas', texto: 'Todas' },
   { valor: 'frutas', texto: 'Frutas' },
@@ -26,8 +29,8 @@ function ProductosAxios() {
   // Estado global (Zustand)
   const agregarProducto = useCarritoStore((state) => state.agregarProducto);
 
-  // efecto que se ejecuta al montar Y cada vez que
-  //  cambie "categoria"
+  // Cargamos solo la categoría de abarrotes de DummyJSON; incluye frutas
+  // que se clasifican localmente para ofrecer ambos filtros en español.
   useEffect(() => {
     const controlador = new AbortController();
 
@@ -35,27 +38,11 @@ function ProductosAxios() {
       try {
         setCargando(true);
 
-        // Elegimos el endpoint según la categoría seleccionada
-        const endpoint =
-          categoria === 'todas'
-            ? '/products?limit=24'
-            : `/products/category/${categoria}`;
-
-        // Axios: la respuesta ya viene convertida en "data"
-        const respuesta = await apiDummy.get(endpoint, {
+        const respuesta = await apiDummy.get(PRODUCTOS_GROCERIES_ENDPOINT, {
           signal: controlador.signal,
         });
 
-        // DummyJSON responde { products: [...], total, skip, limit }
-        const normalizados = respuesta.data.products.map((p) => ({
-          id: `dj-${p.id}`, // prefijo para no chocar con FakeStore
-          titulo: p.title,
-          precio: p.price,
-          imagen: p.thumbnail,
-          categoria: p.category,
-        }));
-
-        setProductos(normalizados);
+        setProductos(respuesta.data.products.map(normalizarProducto));
         setError(null);
       } catch (err) {
         // axios.isCancel detecta peticiones canceladas
@@ -71,7 +58,12 @@ function ProductosAxios() {
 
     // Limpieza: si la categoría cambia rápido, cancelamos la anterior
     return () => controlador.abort();
-  }, [categoria]);
+  }, []);
+
+  const productosFiltrados =
+    categoria === 'todas'
+      ? productos
+      : productos.filter((producto) => producto.categoria.toLowerCase() === categoria);
 
   return (
     <div>
@@ -103,9 +95,11 @@ function ProductosAxios() {
         </div>
       ) : error ? (
         <div className="estado estado--error">⚠️ {error}</div>
+      ) : productosFiltrados.length === 0 ? (
+        <p className="estado">No hay productos en esta categoría.</p>
       ) : (
         <div className="grilla">
-          {productos.map((producto) => (
+          {productosFiltrados.map((producto) => (
             <article key={producto.id} className="tarjeta">
               <div className="tarjeta__imagen">
                 <img src={producto.imagen} alt={producto.titulo} loading="lazy" />

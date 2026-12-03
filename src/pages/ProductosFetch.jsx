@@ -9,8 +9,16 @@ import { useState, useEffect } from 'react';
 import { useCarritoStore } from '../store/useCarritoStore.js';
 import { formatearPrecio } from '../utils/formato.js';
 
-// API libre: FakeStoreAPI  -> https://fakestoreapi.com/products
-const URL_FAKESTORE = 'https://fakestoreapi.com/products';
+import {
+  normalizarProducto,
+  PRODUCTOS_GROCERIES_URL,
+} from '../services/apiDummy.js';
+
+const CATEGORIAS = [
+  { valor: 'todas', texto: 'Todas' },
+  { valor: 'frutas', texto: 'Frutas' },
+  { valor: 'abarrotes', texto: 'Abarrotes' },
+];
 
 function ProductosFetch() {
   // Estados locales
@@ -18,6 +26,7 @@ function ProductosFetch() {
   const [cargando, setCargando] = useState(true); // ¿está cargando?
   const [error, setError] = useState(null); // mensaje de error
   const [busqueda, setBusqueda] = useState(''); // texto del buscador
+  const [categoria, setCategoria] = useState('todas');
 
   // Estado global (zustand)
   const agregarProducto = useCarritoStore((state) => state.agregarProducto);
@@ -34,7 +43,7 @@ function ProductosFetch() {
         setCargando(true);
 
         // Hacemos la petición
-        const respuesta = await fetch(URL_FAKESTORE, {
+        const respuesta = await fetch(PRODUCTOS_GROCERIES_URL, {
           signal: controlador.signal,
         });
 
@@ -46,18 +55,7 @@ function ProductosFetch() {
         // Convertimos el cuerpo de la respuesta a JSON
         const datos = await respuesta.json();
 
-        // NORMALIZAMOS: dejamos los datos con nuestros propios
-        //  nombres en español. El prefijo "fs-" evita que el id
-        //  choque con los productos de DummyJSON en el carrito.
-        const normalizados = datos.map((p) => ({
-          id: `fs-${p.id}`,
-          titulo: p.title,
-          precio: p.price,
-          imagen: p.image,
-          categoria: p.category,
-        }));
-
-        setProductos(normalizados);
+        setProductos(datos.products.map(normalizarProducto));
         setError(null);
       } catch (err) {
         // Si fue una cancelación, no es un error real
@@ -78,9 +76,14 @@ function ProductosFetch() {
 
   // Filtro buscador
   // No necesita otro estado: se calcula en cada render.
-  const productosFiltrados = productos.filter((p) =>
-    p.titulo.toLowerCase().includes(busqueda.toLowerCase())
-  );
+  const productosFiltrados = productos.filter((producto) => {
+    const coincideCategoria =
+      categoria === 'todas' || producto.categoria.toLowerCase() === categoria;
+    return (
+      coincideCategoria &&
+      producto.titulo.toLowerCase().includes(busqueda.toLowerCase())
+    );
+  });
 
   // Render condicional
   if (cargando) {
@@ -100,17 +103,31 @@ function ProductosFetch() {
     <div>
       <div className="catalogo__barra">
         <h2 className="catalogo__titulo">
-          FakeStoreAPI <span className="etiqueta">fetch</span>
+          DummyJSON <span className="etiqueta">fetch</span>
         </h2>
 
         {/* Input CONTROLADO: su valor vive en el estado "busqueda" */}
-        <input
-          type="search"
-          className="buscador"
-          placeholder="Buscar producto..."
-          value={busqueda}
-          onChange={(e) => setBusqueda(e.target.value)}
-        />
+        <div className="catalogo__filtros">
+          <input
+            type="search"
+            className="buscador"
+            placeholder="Buscar producto..."
+            value={busqueda}
+            onChange={(e) => setBusqueda(e.target.value)}
+          />
+          <select
+            className="buscador"
+            value={categoria}
+            onChange={(e) => setCategoria(e.target.value)}
+            aria-label="Filtrar por categoría"
+          >
+            {CATEGORIAS.map((opcion) => (
+              <option key={opcion.valor} value={opcion.valor}>
+                {opcion.texto}
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
 
       {productosFiltrados.length === 0 ? (

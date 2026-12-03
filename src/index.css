@@ -347,6 +347,114 @@ select:focus-visible {
   color: var(--azul-700);
 }
 
+.pestanas__item.active {
+  color: var(--azul-700);
+  border-bottom-color: var(--azul-400);
+}
+
+.catalogo__barra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.catalogo__titulo {
+  color: var(--azul-900);
+  font-size: 1.35rem;
+}
+
+.catalogo__filtros {
+  display: flex;
+  gap: 10px;
+}
+
+.buscador {
+  min-width: 190px;
+  padding: 10px 12px;
+  border: 1px solid var(--gris-300);
+  border-radius: 8px;
+  background-color: var(--blanco);
+  color: var(--gris-900);
+  font: inherit;
+}
+
+.grilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 20px;
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--gris-300);
+  border-radius: var(--radio);
+  background-color: var(--blanco);
+  box-shadow: var(--sombra);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.tarjeta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px #00000020;
+}
+
+.tarjeta__imagen {
+  display: grid;
+  place-items: center;
+  height: 170px;
+  padding: 12px;
+  border-radius: 8px;
+  background-color: var(--gris-100);
+}
+
+.tarjeta__imagen img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.tarjeta__categoria {
+  color: var(--azul-700);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.tarjeta__titulo {
+  flex: 1;
+  font-size: 1rem;
+}
+
+.tarjeta__precio {
+  color: var(--verde-500);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.tarjeta .btn {
+  width: 100%;
+}
+
+.etiqueta {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background-color: var(--verde-100);
+  color: var(--azul-700);
+  font-size: 0.7rem;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.etiqueta--axios {
+  background-color: #DBEAFE;
+}
+
 /* Estados de ña interfaz */
 .estado {
   padding: 24px;
@@ -543,6 +651,16 @@ select:focus-visible {
 @media (max-width: 700px) {
   .header__lema {
     display: none;
+  }
+
+  .catalogo__barra,
+  .catalogo__filtros {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .buscador {
+    width: 100%;
   }
 
   .carrito__item {
