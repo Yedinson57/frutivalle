@@ -17,7 +17,7 @@
   --naranja-600: #EA580C;
   /* color secundario */
   --naranja-500: #F97316;
-  --ambar-400: #FBBF24;
+  --azul-400: #24bafb;
   --rojo-600: #DC2626;
   /* peligro / eliminar */
   --rojo-100: #FEE2E2;
@@ -69,7 +69,7 @@ img {
   padding: 24px 16px;
 }
 
-/* ---------- 3. HEADER ---------- */
+/* Estilos para Header */
 .header {
   background-color: var(--azul-700);
   color: var(--blanco);
@@ -88,6 +88,7 @@ img {
 .header__logo {
   width: 48px;
   height: 48px;
+  border-radius: 15px;
 }
 
 .header__titulo {
@@ -114,7 +115,7 @@ img {
 /* ESTADO hover: el botón crece y aparece un borde ámbar */
 .header__carrito:hover {
   transform: scale(1.08);
-  border-color: var(--ambar-400);
+  border-color: var(--azul-400);
 }
 
 /* Burbuja con el número de productos */
@@ -133,4 +134,49 @@ img {
   place-items: center;
   padding: 0 6px;
 }
+
+/* Estilos para Navbar */
+.navbar {
+  background-color: var(--azul-900);
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 16px;
+}
+
+.navbar__btn {
+  background-color: transparent;
+  color: var(--verde-100);
+  border: 2px solid transparent;
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+/* ESTADO hover */
+.navbar__btn:hover {
+  background-color: var(--verde-700);
+  color: var(--blanco);
+}
+
+/* ESTADO active (mientras se presiona el boton) */
+.navbar__btn:active {
+  transform: scale(0.96);
+}
+
+/* ESTADO activo (ruta actual) para la clase puesta desde react */
+.navbar__btn--activo {
+  background-color: var(--azul-400);
+  color: var(--gris-900);
+  font-weight: 700;
+}
+
+.navbar__btn--activo:hover {
+  background-color: var(--azul-400);
+  color: var(--gris-900);
+}
+
 

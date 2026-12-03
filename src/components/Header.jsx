@@ -25,7 +25,7 @@ function Header() {
     // "totalUnidades" cambie (está en el arreglo de dependencias).
     useEffect(() => {
         document.title =
-            totalUnidades > 0 ? `(${totalUnidades}) Market SENA` : 'Market SENA';
+            totalUnidades > 0 ? `(${totalUnidades}) (n) Evidencia final` : '(n) Evidencia final';
     }, [totalUnidades]);
 
     return (
