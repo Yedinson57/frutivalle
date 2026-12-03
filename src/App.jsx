@@ -12,6 +12,7 @@ import SectionCatalogo from './sections/SectionCatalogo'
 // Paginas (Vistas que se cargan dentro del Outlet)
 import Inicio from './pages/Inicio'
 import ProductosFetch from './pages/ProductosFetch'
+import ProductosAxios from './pages/ProductosAxios'
 
 
 const App = () => {
@@ -25,7 +26,7 @@ const App = () => {
         {/* Sección 1: para el catálogo */}
         <Route path="catalogo" element={<SectionCatalogo />}>
           <Route index element={<ProductosFetch />} />
-          
+          <Route path="axios" element={<ProductosAxios />} />
         </Route>
 
       </Route>
