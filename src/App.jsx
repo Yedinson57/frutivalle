@@ -4,7 +4,7 @@ import React from 'react'
 import { Routes, Route } from 'react-router-dom'
 
 // Importo el Layout (Estructura general del aplicativo)
-import Layout from './Layouts/Layout'
+import Layout from './Layouts/Layout.jsx'
 
 // Las dos secciones cada una con su respectivo Outlet
 import SectionCatalogo from './sections/SectionCatalogo'
