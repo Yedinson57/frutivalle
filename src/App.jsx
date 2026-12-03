@@ -6,8 +6,12 @@ import { Routes, Route } from 'react-router-dom'
 // Importo el Layout (Estructura general del aplicativo)
 import Layout from './Layouts/Layout'
 
+// Las dos secciones cada una con su respectivo Outlet
+import SectionCatalogo from './sections/SectionCatalogo'
+
 // Paginas (Vistas que se cargan dentro del Outlet)
 import Inicio from './pages/Inicio'
+
 
 const App = () => {
   return (
@@ -16,6 +20,13 @@ const App = () => {
       <Route path="/" element={<Layout />}>
         {/* index = lo que se muestra en "/" exactamente */}
         <Route index element={<Inicio />} />
+
+        {/* Sección 1: para el catálogo */}
+        <Route path="catalogo" element={<SectionCatalogo />}>
+          <Route index element={<ProductosFetch />} />
+          <Route path="axios" element={<ProductosAxios />} />
+        </Route>
+
       </Route>
     </Routes>
   )

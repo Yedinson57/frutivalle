@@ -10,8 +10,8 @@ import { useNavigate, useLocation } from 'react-router-dom';
 const BOTONES = [
     { texto: 'Inicio', icono: '🏠', ruta: '/', exacta: true },
     { texto: 'catalogo', icono: '🍎', ruta: '/catalogo', exacta: false },
-    { texto: 'Mi canasta', icono: '🛒', ruta: '/canasta', exacta: true },
-    { texto: 'Mi pedido', icono: '🧾', ruta: '/canasta/resumen', exacta: true },
+    { texto: 'Mi canasta', icono: '🛒', ruta: '/compras', exacta: true },
+    { texto: 'Mi pedido', icono: '🧾', ruta: '/compras/resumen', exacta: true },
 ];
 
 function Navbar() {
